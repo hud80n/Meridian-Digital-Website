@@ -1,0 +1,9 @@
+# Local-only files (not part of the live site)
+_archive/
+brand_assets/
+CLAUDE*.md
+serve.mjs
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
