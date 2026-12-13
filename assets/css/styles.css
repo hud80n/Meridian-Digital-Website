@@ -506,7 +506,11 @@ a.card-link:hover span { transform: translateX(5px); }
 
 /* finished: letters frozen in place, steel finish fades in over the whole heading */
 .is-split.is-done :is(.ch, .ch-unit) { transition: none; transform: none; filter: none; opacity: 1; }
-.chrome-type .is-split.is-done {
+/* The finish is painted per word (.w), not on the whole heading: a heading-wide
+   background-clip:text mask made Chromium paint a ghost copy of a wrapped word at
+   the end of the line above ("BUILT F / FOR"). */
+.chrome-type .is-split.is-done { background-image: none; }
+.chrome-type .is-split.is-done .w {
   background-image: linear-gradient(var(--cover), var(--cover)), var(--chrome);
   background-size: 100% 100%, 100% var(--lh);
   background-repeat: no-repeat, repeat-y;
